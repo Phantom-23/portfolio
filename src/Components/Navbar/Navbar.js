@@ -1,110 +1,40 @@
-import React, { useState } from 'react';
-
+import React,{useEffect,useState} from 'react';
 import {Link} from 'react-scroll';
-import {Link as Jump} from 'react-router-dom';
+import {Link as Jump,useLocation} from 'react-router-dom';
 import Logo from '../../Assests/Logo.png';
-import { CiChat1 } from "react-icons/ci";
+import {CiChat1} from "react-icons/ci";
+import {TbMenuDeep} from "react-icons/tb";
+import {FiSun,FiMoon} from "react-icons/fi";
 import './Navbar.css';
-import { TbMenuDeep } from "react-icons/tb";
-import  'react-bootstrap';
 
-
-const Navbar = () => {
- console.log(Logo);
- const [showMenu,setMenu]=useState(false);
- const [navcode,setcode]=useState(false);
- const [Resume,viewResume]=useState(false);
-
-  return (
-    <nav className='navbar'>
-
-    <Jump to="/"><img src={Logo} alt="beauty" className='logo'/></Jump>
-    
-
-        <div className='desktopMenu' style={{display:navcode || Resume?'none':''}}>
-            
-           
-            <Link activeClass='active' to='intro' spy={true} smooth={true} offset={-100} duration={500} className='destopMenuListItem'>Home</Link>
-            <Link activeClass='active' to='skills' spy={true} smooth={true} offset={-100} duration={500}className='destopMenuListItem'>
-            About</Link>
-             
-            {/* <Link activeClass='active' to='works' spy={true} smooth={true} offset={-100}
-            on onClick={()=>setResume(!showResume)} duration={500}className='destopMenuListItem'>Resume
-            <div className='resumeDisplayer'>ress</div>
-
-            </Link> */}
-
-          
-            
-            <Jump className='destopMenuListItem' to="/resume" onClick={()=>viewResume(!Resume)} >Resume</Jump>
-            
-
-            <Jump className='destopMenuListItem' to="/code" onClick={()=>setcode(!navcode)}>Coding</Jump>
-
-            <Jump className='destopMenuListItem' to="/projects">Projects</Jump>
-            
-
-
-            <button className='desktopMenuBtn' onClick={()=>{
-              document.getElementById('contact').scrollIntoView({behavior:'smooth'});
-            }}>
-            <span className='desktopMenuImg'><CiChat1/></span>
-                Contact Me
-            </button>
-        </div>
-
-
-          {/* back to home link */}
-
-          {/* {Resume && <Jump to="/" className='backToHome' onClick={()=>viewResume(!Resume)} >
-          Back To Home
-          <div className='backToHomeImg'><RiArrowGoBackFill /></div>
-          </Jump>}
-
-        {navcode && <Jump to="/" className='backToHome' onClick={()=>setcode(!navcode)} >
-          Back To Home
-          <div className='backToHomeImg'><RiArrowGoBackFill /></div>
-          </Jump>} */}
-
-
-        {/* mobilemenu */}
-        <span className='mobMenu'  onClick={()=>setMenu(!showMenu)}><TbMenuDeep size={56} /></span>
-        <div className='navMenu' style={{display : showMenu?'flex':'none'}}>
-            <Link activeClass='active' to='intro' spy={true} smooth={true} offset={-100} duration={500} className='ListItem' onClick={()=>setMenu(false)}>Home</Link>
-            <Link activeClass='active' to='skills' spy={true} smooth={true} offset={-100} duration={500}className='ListItem' >About</Link>
-            {/* <Link activeClass='active' to='works' spy={true} smooth={true} offset={-100}
-            on onClick={()=>setResume(!showResume)} duration={500}className='ListItem'>Resume</Link>
-                    {showResume && 
-            <div className='resumeDisplayersmall' >
-              <Link className='resumeDisplayerListsmall'>
-                Download Resume
-              </Link> */}
-              <Jump className='ListItem' to="/resume" >
-               Resume
-              </Jump>
-
-            {/* </div>
-} */}
-            <Jump className='ListItem' to="/code" >
-               Coding
-              </Jump>
-              <Jump className='ListItem' to="/projects" >
-               Projects
-              </Jump>
-            <Link activeClass='active' to='contact' spy={true} smooth={true} offset={-100} duration={500}className='ListItem'>contact me</Link>
-
-
-        </div>
-
-        {/* <NavDropdown eventKey={3} title="Dropdown" className='desktopMenuListItem'>
-                <MenuItem eventKey={3.1}>Action</MenuItem>
-                <MenuItem eventKey={3.2}>Another action</MenuItem>
-                <MenuItem eventKey={3.3}>Something else here</MenuItem>
-                <MenuItem divider />
-                <MenuItem eventKey={3.4}>Separated link</MenuItem>
-            </NavDropdown> */}
-    </nav>
-  )
-}
-
-export default Navbar
+const Navbar=()=>{
+  const [showMenu,setMenu]=useState(false);
+  const [theme,setTheme]=useState(()=>localStorage.getItem('portfolio-theme')||'dark');
+  const location=useLocation();
+  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('portfolio-theme',theme)},[theme]);
+  const toggleTheme=()=>setTheme(value=>value==='dark'?'light':'dark');
+  const close=()=>setMenu(false);
+  return <nav className="navbar">
+    <Jump to="/"><img src={Logo} alt="Rahul logo" className="logo"/></Jump>
+    <div className="desktopMenu">
+      <Jump to="/" className="destopMenuListItem">Home</Jump>
+      {location.pathname==='/'&&<Link to="skills" smooth spy offset={-90} duration={450} className="destopMenuListItem">About</Link>}
+      <Jump to="/resume" className="destopMenuListItem">Resume</Jump>
+      <Jump to="/code" className="destopMenuListItem">Coding</Jump>
+      <Jump to="/projects" className="destopMenuListItem">Projects</Jump>
+      {location.pathname==='/'&&<Link to="contact" smooth spy offset={-90} duration={450} className="destopMenuListItem">Contact</Link>}
+      <button className="themeToggle" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>{theme==='dark'?<FiSun/>:<FiMoon/>}</button>
+      {location.pathname==='/'&&<button className="desktopMenuBtn" onClick={()=>document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}><CiChat1/> Contact me</button>}
+    </div>
+    <button className="themeToggle mobileThemeToggle" onClick={toggleTheme} aria-label="Toggle colour theme">{theme==='dark'?<FiSun/>:<FiMoon/>}</button>
+    <span className="mobMenu" onClick={()=>setMenu(!showMenu)}><TbMenuDeep size={30}/></span>
+    {showMenu&&<div className="navMenu">
+      <Jump to="/" className="ListItem" onClick={close}>Home</Jump>
+      <Jump to="/resume" className="ListItem" onClick={close}>Resume</Jump>
+      <Jump to="/code" className="ListItem" onClick={close}>Coding</Jump>
+      <Jump to="/projects" className="ListItem" onClick={close}>Projects</Jump>
+      {location.pathname==='/'&&<Link to="contact" smooth offset={-90} duration={450} className="ListItem" onClick={close}>Contact</Link>}
+    </div>}
+  </nav>
+};
+export default Navbar;
