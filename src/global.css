@@ -20,3 +20,57 @@ h1,h2,h3,h4,.introText,.skillTitle{font-family:'Space Grotesk',sans-serif;letter
 @media(max-width:920px){.navbar{padding:0 22px;gap:12px}.mobileThemeToggle{display:grid;margin-left:auto}.mobMenu{display:flex}.desktopMenu{display:none}.bg{opacity:.2;max-width:75%;right:-10%}#intro{padding:90px 28px;min-height:78vh}.introContent{font-size:clamp(2.8rem,10vw,5rem)}.codingProfileDesc{flex-direction:column;gap:16px}.codingPlatformImg{width:62px;height:62px}}
 @media(max-width:540px){#intro{padding:75px 22px 90px;min-height:70vh}.bg{right:-28%;max-width:100%;opacity:.12}.skillBar{padding:20px;gap:12px}.skillBarText>p{font-size:14px}.codingProfileMain{margin:45px 0 25px}.codingProfileDesc{padding:20px}.projects-container{padding:45px 18px}.contactForm{padding:0}.contactDesc{margin:8px 0 20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Layout alignment and light-theme cleanup */
+#intro,#skills,#contactPage,.projects-container,.codingCards{
+  width:100%;
+  margin-left:auto;
+  margin-right:auto;
+}
+#intro{max-width:1180px}
+#skills{max-width:1050px;padding-left:24px;padding-right:24px}
+#contactPage{max-width:850px;padding-left:20px;padding-right:20px}
+.codingCards{max-width:1050px}
+.projects-container{max-width:1160px}
+@media(max-width:600px){
+  #skills{width:calc(100% - 24px);padding-left:0;padding-right:0}
+  #contactPage{width:calc(100% - 24px);padding-left:0;padding-right:0}
+  .projects-container{width:100%}
+  .codingCards{width:calc(100% - 24px)}
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f5f7f8;
+  --surface:#ffffff;
+  --surface-2:#edf1f2;
+  --text:#17252b;
+  --muted:#53646c;
+  --line:rgba(23,37,43,.13);
+  --accent:#087f83;
+  --accent-soft:rgba(8,127,131,.10);
+  --shadow:0 18px 48px rgba(20,42,48,.08);
+}
+:root[data-theme="light"] .projects-container,
+:root[data-theme="light"] .projects-container h3,
+:root[data-theme="light"] .projects-container p{color:var(--text)}
+:root[data-theme="light"] .project-card{
+  background-color:#fff;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(14,30,34,.88)),var(--project-image);
+}
+:root[data-theme="light"] .project-card h3,
+:root[data-theme="light"] .project-card p{color:#fff}
+:root[data-theme="light"] .github-btn{background:#087f83;color:#fff}
+:root[data-theme="light"] .desktopMenuBtn,
+:root[data-theme="light"] .hireBtn,
+:root[data-theme="light"] .submitBtn{background:#087f83;color:#fff}
+:root[data-theme="light"] .ListItem{color:var(--text)}
+:root[data-theme="light"] .backToHome{color:var(--muted)}
+:root[data-theme="light"] .codingProfileMain h1,
+:root[data-theme="light"] .skillTitle,
+:root[data-theme="light"] .contactPageTitle{color:var(--text)}
+:root[data-theme="light"] .experienceCard,
+:root[data-theme="light"] .skillBar,
+:root[data-theme="light"] .codingProfileDesc,
+:root[data-theme="light"] .codingHighlights>div,
+:root[data-theme="light"] .educationStrip{box-shadow:0 8px 28px rgba(20,42,48,.045)}
